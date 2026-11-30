@@ -1,0 +1,30 @@
+---
+const { project, eager = false } = Astro.props;
+---
+<article class="project-card" data-project-card data-category={project.categories.map((category) => category.toLowerCase()).join(' ')}>
+  <a class="project-card-link" href={`/work/${project.slug}/`} aria-label={`View ${project.name} project details`}>
+    <div class="project-visual">
+      <div class="project-logo-stage">
+        <img
+          src={project.logo}
+          alt={project.logoAlt}
+          width={project.logoWidth}
+          height={project.logoHeight}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchpriority={eager ? 'high' : 'auto'}
+        />
+      </div>
+      <span class="project-index">{project.eyebrow}</span>
+      {project.visualNote && <span class="project-visual-note">{project.visualNote}</span>}
+    </div>
+    <div class="project-card-copy">
+      <div class="project-card-title-row">
+        <h3>{project.name}</h3>
+        <span class="project-arrow" aria-hidden="true">↗</span>
+      </div>
+      <p class="project-type">{project.type}</p>
+      <p class="project-summary">{project.summary}</p>
+      <span class="text-link">View project <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</article>

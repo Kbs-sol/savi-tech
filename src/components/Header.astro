@@ -1,0 +1,28 @@
+---
+const { currentPath = '/' } = Astro.props;
+const links = [
+  { href: '/work/', label: 'Work', key: '/work' },
+  { href: '/services/', label: 'Services', key: '/services' },
+  { href: '/about/', label: 'About', key: '/about' },
+];
+---
+<header class="site-header">
+  <div class="container nav-shell">
+    <a class="brand-link" href="/" aria-label="SaViy Tech home">
+      <img src="/brand/saviy-tech-primary.svg" alt="SaViy Tech — DESIGN. DEVELOP. DELIVER." width="640" height="220" />
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle>
+      <span class="menu-toggle-label">Menu</span>
+      <span class="menu-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Primary navigation" data-primary-navigation>
+      <ul>
+        {links.map((link) => {
+          const active = currentPath === link.href || currentPath.startsWith(link.key);
+          return <li><a href={link.href} aria-current={active ? 'page' : undefined}>{link.label}</a></li>;
+        })}
+      </ul>
+      <a class="button button-small button-dark nav-cta" href="/contact/">Let’s talk <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>

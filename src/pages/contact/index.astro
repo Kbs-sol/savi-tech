@@ -1,0 +1,63 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact SaViy Tech',
+  url: 'https://saviytech.com/contact/',
+  mainEntity: { '@type': 'Organization', name: 'SaViy Tech', email: 'saviytech@gmail.com', url: 'https://saviytech.com/' },
+};
+---
+<SiteLayout
+  title="Start a Website Project | SaViy Tech"
+  description="Tell SaViy Tech what you are planning. Share your project goal and the kind of design, development, ecommerce, or automation help you need."
+  keywords={['start a website project', 'ecommerce project inquiry', 'business automation inquiry', 'contact SaViy Tech']}
+  schema={schema}
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Contact / start a conversation</p>
+      <h1>Tell us what you have in mind.</h1>
+      <p class="page-lead">What are you trying to build, improve, or connect? A few details help us understand the right next step.</p>
+    </div>
+  </section>
+  <section class="section section-tight section-border">
+    <div class="container contact-grid">
+      <aside class="contact-aside">
+        <p class="section-index">Prefer email?</p>
+        <p>Send a note directly. We’ll learn about the project and talk through a useful next step.</p>
+        <a class="contact-email" href="mailto:saviytech@gmail.com">saviytech@gmail.com ↗</a>
+        <p class="privacy-copy">Your inquiry details are used only to understand the project. Read our <a href="/privacy/">privacy notice</a>.</p>
+      </aside>
+      <div>
+        <p class="form-note" id="form-prototype-note">Prototype form: inquiries are not sent or stored from this page. To reach SaViy Tech, email <a href="mailto:saviytech@gmail.com">saviytech@gmail.com</a>.</p>
+        <form class="inquiry-form" data-inquiry-form aria-describedby="form-prototype-note" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="name">Name <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required maxlength="100" /></div>
+            <div class="field"><label for="email">Email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254" /></div>
+          </div>
+          <div class="field"><label for="company">Company <span class="small-label">(optional)</span></label><input id="company" name="company" autocomplete="organization" maxlength="120" /></div>
+          <fieldset class="fieldset">
+            <legend>Service interest <span class="small-label">(choose any that fit)</span></legend>
+            <div class="checkbox-grid">
+              <label class="checkbox-option"><input type="checkbox" name="service" value="Brand and design" data-service-option="Brand and design" /><span>Brand and design</span></label>
+              <label class="checkbox-option"><input type="checkbox" name="service" value="Website development" data-service-option="Website development" /><span>Website development</span></label>
+              <label class="checkbox-option"><input type="checkbox" name="service" value="Ecommerce" data-service-option="Ecommerce" /><span>Ecommerce</span></label>
+              <label class="checkbox-option"><input type="checkbox" name="service" value="Web application" data-service-option="Web application" /><span>Web application</span></label>
+              <label class="checkbox-option"><input type="checkbox" name="service" value="Business automation" data-service-option="Business automation" /><span>Business automation</span></label>
+              <label class="checkbox-option"><input type="checkbox" name="service" value="Not sure yet" data-service-option="Not sure yet" /><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="project-description">Project description <span aria-hidden="true">*</span></label><textarea id="project-description" name="projectDescription" required minlength="20" maxlength="2500" placeholder="What are you building, improving, or trying to make easier?"></textarea></div>
+          <div class="form-row">
+            <div class="field"><label for="budget">Budget range <span class="small-label">(optional)</span></label><input id="budget" name="budget" maxlength="120" placeholder="If you have one in mind" /></div>
+            <div class="field"><label for="timeline">Desired timeline <span class="small-label">(optional)</span></label><input id="timeline" name="timeline" maxlength="120" placeholder="If you have a preferred timing" /></div>
+          </div>
+          <p class="privacy-copy">We would use these details only to understand and respond to your inquiry. This prototype does not transmit or retain the information you enter.</p>
+          <button class="button button-accent" type="button" data-form-check>Check my project details <span aria-hidden="true">↗</span></button>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

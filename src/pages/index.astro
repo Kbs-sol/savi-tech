@@ -1,0 +1,165 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { projects } from '../data/projects.js';
+
+const faqItems = [
+  { question: 'What types of businesses do you work with?', answer: 'We work with businesses that need a clearer digital presence, an online store, or connected business workflows. Share the context and we can tell you whether we are a fit.' },
+  { question: 'Can you handle both design and development?', answer: 'Yes. SaViy Tech brings visual design and engineering together, so the experience and the build are considered as one product.' },
+  { question: 'Can you improve an existing website?', answer: 'Yes. Tell us what is working, what is getting in the way, and what needs to change. We will help define a practical scope.' },
+  { question: 'Do you build ecommerce experiences?', answer: 'Yes. Ecommerce work can include the storefront, product experience, payments, and integrations that fit the business requirements.' },
+  { question: 'Can you connect payments and WhatsApp workflows?', answer: 'Yes. We develop WhatsApp Business automations and can connect payment and notification workflows, scoped around your existing tools, customer journey, and operational needs.' },
+  { question: 'How are projects scoped and priced?', answer: 'Projects are scoped around your requirements, complexity, and desired outcomes. Share what you have in mind and the next step can be defined together.' },
+  { question: 'What happens after launch?', answer: 'Delivery includes a practical handover. Any ongoing support or follow-on work is agreed as part of the project scope.' },
+];
+
+const organization = {
+  '@type': 'Organization',
+  name: 'SaViy Tech',
+  url: 'https://saviytech.com/',
+  email: 'saviytech@gmail.com',
+  sameAs: ['https://www.instagram.com/saviytech'],
+  description: 'An independent digital atelier for design, full-stack development, ecommerce, and business automation.',
+};
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization,
+    { '@type': 'WebSite', name: 'SaViy Tech', url: 'https://saviytech.com/' },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqItems.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+  ],
+};
+---
+<SiteLayout
+  title="SaViy Tech | Design. Develop. Deliver."
+  description="Design distinctive websites, build resilient digital products, and connect business workflows with one focused team. Explore SaViy Tech’s real work."
+  keywords={['web design and development', 'ecommerce development', 'business automation', 'digital atelier', 'website design studio']}
+  schema={schema}
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Websites · digital products · business automation</p>
+        <h1>Websites and digital products<br />for your business.</h1>
+        <p class="hero-description">We design and build brand websites, online stores, and digital tools. We also develop WhatsApp Business automations for everyday work.</p>
+        <p class="small-label hero-tagline">DESIGN. DEVELOP. DELIVER.</p>
+        <div class="hero-actions">
+          <a class="button button-accent" href="/contact/">Start a project <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="/work/">Explore our work <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-mark-panel hero-commitment" aria-label="What clients can expect from SaViy Tech">
+        <ul class="hero-commitment-list">
+          <li><strong>We DESIGN your website effectively</strong></li>
+          <li><strong>We DEVELOP your website efficiently</strong></li>
+          <li><strong>We DELIVER your Website with 100% Satisfaction</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-border journey-section" aria-labelledby="journey-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <p class="section-index">A useful place to start</p>
+          <h2 id="journey-title">What are you trying to move forward?</h2>
+          <p class="section-intro">Choose the need that feels closest. We’ll connect it to the right kind of work.</p>
+        </div>
+      </div>
+      <div class="journey-grid">
+        <article class="journey-card">
+          <span class="journey-number">01 / MAKE IT CLEAR</span>
+          <h3>Give your brand a stronger digital home.</h3>
+          <p>Bring your offer, identity, and website experience into sharper focus.</p>
+          <a class="text-link" href="/services/#design">Explore design <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="journey-card">
+          <span class="journey-number">02 / MAKE IT SELL</span>
+          <h3>Make it easier to discover and buy.</h3>
+          <p>Build an online store around your products and the way customers shop.</p>
+          <a class="text-link" href="/services/#ecommerce">Explore ecommerce <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="journey-card">
+          <span class="journey-number">03 / MAKE IT CONNECT</span>
+          <h3>Connect the work behind your business.</h3>
+          <p>Map the manual steps and explore where useful automations can fit.</p>
+          <a class="text-link" href="/contact/?service=Business%20automation">Talk through a workflow <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <p class="section-index">Selected work / 01—03</p>
+          <h2 id="work-title">Built for real brands and real needs.</h2>
+          <p class="section-intro">A streetwear storefront, a hair-care brand store, and a mobile app preview. Each has a different job to do.</p>
+        </div>
+        <a class="text-link" href="/work/">View all work <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="project-grid">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-border" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <p class="section-index">A clear route to launch</p>
+          <h2 id="process-title">One team, from first thought to live work.</h2>
+          <p class="section-intro">You’ll know what we’re solving, what comes next, and what is being handed over.</p>
+        </div>
+      </div>
+      <div class="process-grid">
+        <article class="process-step"><span>01 / DISCOVER</span><h3>Understand</h3><p>We learn the business, users, constraints, and outcome you need.</p></article>
+        <article class="process-step"><span>02 / DESIGN</span><h3>Shape</h3><p>We define the structure, visual direction, and key interactions.</p></article>
+        <article class="process-step"><span>03 / DEVELOP</span><h3>Build</h3><p>We engineer, integrate, test, and refine the agreed experience.</p></article>
+        <article class="process-step"><span>04 / DELIVER</span><h3>Launch</h3><p>We prepare launch, document the work, and hand over the system.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-border" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head-copy">
+          <p class="section-index">Straight answers</p>
+          <h2 id="faq-title">A few things you may be wondering.</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        {faqItems.map((item) => (
+          <details>
+            <summary>{item.question}</summary>
+            <div class="faq-answer"><p>{item.answer}</p></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight" aria-labelledby="final-cta-title">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <p class="section-index">DESIGN. DEVELOP. DELIVER.</p>
+          <h2 id="final-cta-title">A clear idea deserves a well-built outcome.</h2>
+          <p>Tell us what you’re building—or what isn’t working. We’ll help you identify the right next step.</p>
+        </div>
+        <a class="button button-dark" href="/contact/">Let’s build something that works <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

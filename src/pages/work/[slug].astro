@@ -1,0 +1,67 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { projects } from '../../data/projects.js';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const index = projects.findIndex((item) => item.slug === project.slug);
+const nextProject = projects[(index + 1) % projects.length];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: project.name,
+  description: project.summary,
+  creator: { '@type': 'Organization', name: 'SaViy Tech', url: 'https://saviytech.com/' },
+  url: `https://saviytech.com/work/${project.slug}/`,
+};
+---
+<SiteLayout
+  title={project.pageTitle}
+  description={project.summary}
+  keywords={[project.name, project.type, 'SaViy Tech portfolio', ...project.services.map((service) => service.toLowerCase())]}
+  image={project.logo}
+  imageAlt={project.logoAlt}
+  schema={schema}
+>
+  <article>
+    <section class="container detail-hero">
+      <div>
+        <p class="eyebrow">{project.eyebrow}</p>
+        <h1>{project.name}</h1>
+        <p class="detail-hero-copy">{project.summary}</p>
+        <div class="detail-meta">
+          <span><strong>Project</strong> {project.client}</span>
+          <span><strong>Type</strong> {project.type}</span>
+          <span><strong>Scope</strong> {project.scope}</span>
+        </div>
+        <a class="button button-accent" href={project.liveUrl} target="_blank" rel="noopener noreferrer">{project.liveLabel}</a>
+      </div>
+      <div class="detail-hero-visual project-logo-stage">
+        <img src={project.logo} alt={project.logoAlt} width={project.logoWidth} height={project.logoHeight} fetchpriority="high" />
+        {project.visualNote && <span class="project-visual-note">{project.visualNote}</span>}
+      </div>
+    </section>
+
+    <section class="container detail-content-grid">
+      <h2>The challenge</h2>
+      <p>{project.challenge}</p>
+    </section>
+    <section class="container detail-content-grid">
+      <h2>The approach</h2>
+      <p>{project.approach}</p>
+    </section>
+    <section class="container detail-content-grid">
+      <h2>Scope and services</h2>
+      <p>{project.scope}. Services connected to this project: {project.services.join(', ')}.</p>
+    </section>
+
+    <section class="container project-next">
+      <p>Next project / {nextProject.type}</p>
+      <h2><a href={`/work/${nextProject.slug}/`}>{nextProject.name} ↗</a></h2>
+      <a class="text-link" href="/contact/">Have a similar challenge? Let’s talk <span aria-hidden="true">→</span></a>
+    </section>
+  </article>
+</SiteLayout>
