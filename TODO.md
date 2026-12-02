@@ -128,3 +128,7 @@
 - [x] Resolve existing broken favicon and INTRU/Vyra portfolio-logo paths with valid user-supplied/official assets served from `public/`. Preserve the SaViy Tech full wordmark as the website logo and the supplied S/SV mark as favicon; do not use storefront photography in place of approved brand logos.
 
 - [x] Keep `https://saviytech.com` as canonical and preserve existing SEO basics and route metadata. Do not change DNS, Cloudflare production settings, Manus publishing settings, or publish the production site; review changes only in the feature-branch Preview.
+
+## Phase 5 — process-step motion refinement (approved)
+
+- [x] Add a thin vermilion line that draws across the four existing homepage process steps as they enter view, with a subtle staggered fade-and-rise reveal and an accent on the step being revealed. Keep the existing copy, four-step structure, mobile reading order, and responsive layout. Use shorter transitions on mobile, keep all content visible if scripts or observation fail, respect `prefers-reduced-motion`, and do not add sticky effects or hijack scrolling.

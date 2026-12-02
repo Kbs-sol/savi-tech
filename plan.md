@@ -18,7 +18,7 @@ Replace the contact form with seven sequential questions in the approved order: 
 
 On the final step, build a `mailto:saviytech@gmail.com` URI with every supplied answer in both a readable subject and body, then hand it to the visitor's email application. Keep a visible fallback link and update it to the prepared draft after submission. Announce preparation, handoff, and any actual JavaScript failure through an accessible status region; state that the site cannot verify that the email application opened or that the visitor sent the email. Never show a false “sent” confirmation. Update the Privacy page and nearby disclosure to explain that answers remain in the browser until the visitor chooses their email app and are not sent to or stored by the website.
 
-Add subtle section/card reveals and one-step transitions without making content dependent on animation or JavaScript. Use IntersectionObserver only when supported; keep all content visible if scripts or observation fail, and disable motion when `prefers-reduced-motion` is set. Retain native smooth navigation with reduced-motion overrides; do not hijack scrolling. Preserve the existing keyboard-accessible mobile menu, filters, labels, and focus treatments.
+Add subtle section/card reveals and one-step transitions without making content dependent on animation or JavaScript. Reuse the existing IntersectionObserver reveal behavior for the four homepage process cards: stagger a short fade-and-rise and draw a thin vermilion line segment along each step’s top edge in order as it appears, giving the entering step a restrained accent. Shorten the stagger on mobile while preserving the current layout and reading order. Keep all content visible if scripts or observation fail, disable motion when `prefers-reduced-motion` is set, and do not add sticky effects or hijack scrolling. Preserve the existing keyboard-accessible mobile menu, filters, labels, and focus treatments.
 
 Keep SEO content static and crawlable. Retain the canonical origin `https://saviytech.com`, route-specific titles and descriptions, route manifest, accurate schema, and existing robots/sitemap behavior. Point Open Graph and Twitter image metadata to the new PNG. Do not add unsupported location, service, or outcome claims.
 
@@ -35,3 +35,8 @@ Keep SEO content static and crawlable. Retain the canonical origin `https://savi
 ## Asset provenance
 
 The favicon is copied from the user's supplied `assets_upload/logo-symbol-SaViy.png`. The INTRU logo is the official green wordmark selected from image-search catalog Position 3; the search result identified the Intru site as its source, and the brand site was opened at [https://intru.in/](https://intru.in/). The downloaded source asset is `TOYdgf9imR0e.png`. The Vyra Herbals logo is image-search catalog Position 5, visually matching the official logo; the brand site was opened at [https://vyraherbals.com/](https://vyraherbals.com/). The downloaded source asset is `zCX89xZj55mL.png`. Both selected logo files are copied into the repository before use.
+
+
+## Visual reference note
+
+The user-supplied [Santhosh Design reference](https://santhoshdesign.framer.website/) informed the decision to make the workflow read as a clear sequence. Only that general process-presentation idea is adapted; SaViy Tech keeps its own copy, four-step sequence, brand system, layout, and verified portfolio.
